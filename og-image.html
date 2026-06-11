@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OG Image - Mundial 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: #1a1a1a;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .og-image {
+            width: 1200px;
+            height: 630px;
+            background: linear-gradient(135deg, #9d0b22 0%, #c8102e 40%, #e8133a 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+        }
+
+        .og-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 15% 85%, rgba(255,255,255,0.1) 0%, transparent 40%),
+                radial-gradient(circle at 85% 15%, rgba(255,255,255,0.08) 0%, transparent 35%);
+            pointer-events: none;
+        }
+
+        .og-image::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .og-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .og-star {
+            font-size: 72px;
+            color: #ffc107;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+        }
+
+        .og-title {
+            font-size: 96px;
+            font-weight: 900;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            line-height: 1;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 16px rgba(0,0,0,0.3);
+        }
+
+        .og-subtitle {
+            font-size: 32px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 40px;
+        }
+
+        .og-divider {
+            width: 120px;
+            height: 4px;
+            background: #ffc107;
+            border-radius: 2px;
+            margin: 0 auto 40px;
+        }
+
+        .og-features {
+            display: flex;
+            gap: 40px;
+            justify-content: center;
+        }
+
+        .og-feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 22px;
+            font-weight: 600;
+        }
+
+        .og-feature-icon {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .og-footer {
+            position: absolute;
+            bottom: 40px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 20px;
+            font-weight: 600;
+            z-index: 1;
+        }
+
+        .download-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 15px 30px;
+            background: #ffc107;
+            color: #222;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.2s ease;
+        }
+
+        .download-btn:hover {
+            background: #e0a800;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="og-image" id="og-image">
+        <div class="og-content">
+            <div class="og-star">&#9733;</div>
+            <h1 class="og-title">Mundial 2026</h1>
+            <p class="og-subtitle">Calendario, resultados y cobertura especial</p>
+            <div class="og-divider"></div>
+            <div class="og-features">
+                <div class="og-feature">
+                    <div class="og-feature-icon">&#128197;</div>
+                    <span>Calendario</span>
+                </div>
+                <div class="og-feature">
+                    <div class="og-feature-icon">&#9917;</div>
+                    <span>Resultados</span>
+                </div>
+                <div class="og-feature">
+                    <div class="og-feature-icon">&#128240;</div>
+                    <span>Cobertura</span>
+                </div>
+            </div>
+        </div>
+        <div class="og-footer">Municipios Puebla</div>
+    </div>
+
+    <button class="download-btn" onclick="downloadImage()">Descargar Imagen PNG</button>
+
+    <script>
+        function downloadImage() {
+            const element = document.getElementById('og-image');
+
+            // Usar html2canvas si esta disponible, si no, usar canvas nativo
+            if (typeof html2canvas !== 'undefined') {
+                html2canvas(element, {
+                    width: 1200,
+                    height: 630,
+                    scale: 1,
+                    backgroundColor: null
+                }).then(canvas => {
+                    const link = document.createElement('a');
+                    link.download = 'og-mundial-2026.png';
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                });
+            } else {
+                // Crear canvas manualmente
+                const canvas = document.createElement('canvas');
+                canvas.width = 1200;
+                canvas.height = 630;
+                const ctx = canvas.getContext('2d');
+
+                // Fondo gradiente
+                const gradient = ctx.createLinearGradient(0, 0, 1200, 630);
+                gradient.addColorStop(0, '#9d0b22');
+                gradient.addColorStop(0.4, '#c8102e');
+                gradient.addColorStop(1, '#e8133a');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(0, 0, 1200, 630);
+
+                // Estrella
+                ctx.fillStyle = '#ffc107';
+                ctx.font = '72px serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('\u2605', 600, 120);
+
+                // Titulo
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '900 96px Inter, Arial, sans-serif';
+                ctx.fillText('MUNDIAL 2026', 600, 250);
+
+                // Subtitulo
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
+                ctx.font = '500 32px Inter, Arial, sans-serif';
+                ctx.fillText('Calendario, resultados y cobertura especial', 600, 310);
+
+                // Divisor
+                ctx.fillStyle = '#ffc107';
+                ctx.fillRect(540, 340, 120, 4);
+
+                // Features
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+                ctx.font = '600 22px Inter, Arial, sans-serif';
+                ctx.fillText('\u{1F4C5} Calendario    \u26BD Resultados    \u{1F4F0} Cobertura', 600, 420);
+
+                // Footer
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+                ctx.font = '600 20px Inter, Arial, sans-serif';
+                ctx.fillText('Municipios Puebla', 600, 580);
+
+                // Descargar
+                const link = document.createElement('a');
+                link.download = 'og-mundial-2026.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            }
+        }
+    </script>
+</body>
+</html>

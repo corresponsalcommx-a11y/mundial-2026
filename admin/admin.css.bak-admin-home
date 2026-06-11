@@ -1,0 +1,9 @@
+.admin-edit-fields { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--gris-medio); }
+.admin-field { display: flex; flex-direction: column; gap: 2px; }
+.admin-field.full-width { grid-column: 1 / -1; }
+.admin-field label { font-size: 0.6rem; font-weight: 600; color: var(--gris-texto); text-transform: uppercase; letter-spacing: 0.5px; }
+.admin-edit-fields input, .admin-edit-fields select { padding: 6px; border: 1px solid var(--gris-borde); border-radius: 6px; font-family: inherit; font-size: 0.8rem; background: var(--blanco); }
+.admin-edit-fields input:focus, .admin-edit-fields select:focus { outline: none; border-color: var(--rojo); }
+.btn-save { padding: 6px; background: var(--rojo); color: #fff; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 0.75rem; text-transform: uppercase; }
+.btn-save:hover { background: var(--rojo-hover); }
+.btn-save:disabled { opacity: 0.6; cursor: not-allowed; }

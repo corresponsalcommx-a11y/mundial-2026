@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "titulo": "M�xico y Sud�frica ponen a rodar la pelota en el Mundial FIFA 2026",
+    "imagen": "/uploads/noticia-1.png",
+    "url": "https://municipiospuebla.mx/nota/deportes/mexico-y-sudafrica-ponen-rodar-la-pelota-en-el-mundial-fifa-2026",
+    "activo": true,
+    "orden": 1
+  },
+  {
+    "id": 2,
+    "titulo": "Brasil golea a Marruecos en su debut",
+    "imagen": "",
+    "url": "https://municipiospuebla.mx/nota/deportes/brasil-vs-marruecos",
+    "activo": true,
+    "orden": 2
+  },
+  {
+    "id": 3,
+    "titulo": "Argentina vence a Argelia con autoridad",
+    "imagen": "",
+    "url": "https://municipiospuebla.mx/nota/deportes/argentina-vs-argelia",
+    "activo": true,
+    "orden": 3
+  },
+  {
+    "id": 4,
+    "titulo": "Espana destroza a Cabo Verde 4-0",
+    "imagen": "",
+    "url": "https://municipiospuebla.mx/nota/deportes/espana-vs-cabo-verde",
+    "activo": true,
+    "orden": 4
+  },
+  {
+    "id": 5,
+    "titulo": "Francia arrasa con Corea del Sur",
+    "imagen": "",
+    "url": "https://municipiospuebla.mx/nota/deportes/francia-vs-corea",
+    "activo": true,
+    "orden": 5
+  },
+  {
+    "id": 6,
+    "titulo": "Inglaterra domina a Iran en su estreno",
+    "imagen": "",
+    "url": "https://municipiospuebla.mx/nota/deportes/inglaterra-vs-iran",
+    "activo": true,
+    "orden": 6
+  }
+]

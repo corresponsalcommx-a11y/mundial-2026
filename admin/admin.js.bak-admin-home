@@ -1,0 +1,90 @@
+const API_BASE = '../api';
+let partidosData = [];
+
+document.addEventListener('DOMContentLoaded', () => {
+    loadPartidosData();
+});
+
+async function loadPartidosData() {
+    try {
+        const r = await fetch(`${API_BASE}/get_partidos.php`);
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        partidosData = await r.json();
+        console.log(`${partidosData.length} partidos cargados para edición`);
+        waitForMatches();
+    } catch (e) { console.error('Error cargando datos:', e); }
+}
+
+function waitForMatches() {
+    const observer = new MutationObserver((mutations, obs) => {
+        const cards = document.querySelectorAll('[data-match-id]');
+        if (cards.length > 0) {
+            obs.disconnect();
+            injectAdminFields(cards);
+        }
+    });
+
+    observer.observe(document.body, { childList: true, subtree: true });
+}
+
+function injectAdminFields(cards) {
+    cards.forEach(card => {
+        if (card.querySelector('.admin-edit-fields')) return;
+
+        const matchId = card.getAttribute('data-match-id');
+        const match = partidosData.find(p => p.match_id === matchId);
+        if (!match) return;
+
+        const editDiv = document.createElement('div');
+        editDiv.className = 'admin-edit-fields';
+        editDiv.innerHTML = `
+            <div class="admin-field">
+                <label>Resultado</label>
+                <input type="text" class="input-resultado" value="${match.resultado || ''}" placeholder="2-1">
+            </div>
+            <div class="admin-field">
+                <label>Estado</label>
+                <select class="input-estado">
+                    <option value="proximo" ${match.estado === 'proximo' ? 'selected' : ''}>Proximo</option>
+                    <option value="en juego" ${match.estado === 'en juego' ? 'selected' : ''}>En Juego</option>
+                    <option value="final" ${match.estado === 'final' ? 'selected' : ''}>Final</option>
+                </select>
+            </div>
+            <div class="admin-field full-width">
+                <label>URL Cobertura</label>
+                <input type="url" class="input-url" value="${match.url || ''}" placeholder="https://municipiospuebla.mx/nota/deportes/...">
+            </div>
+            <button class="btn-save" onclick="saveMatch('${matchId}', this)">Guardar</button>
+        `;
+        card.appendChild(editDiv);
+    });
+}
+
+async function saveMatch(matchId, btn) {
+    const row = btn.closest('.admin-edit-fields');
+    const resultado = row.querySelector('.input-resultado').value.trim();
+    const estado = row.querySelector('.input-estado').value;
+    const url = row.querySelector('.input-url').value.trim();
+
+    btn.textContent = 'Guardando...'; btn.disabled = true;
+    console.log('ENVIANDO:', { match_id: matchId, resultado, estado, url });
+    try {
+        const res = await fetch(`${API_BASE}/update_partido.php`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ match_id: matchId, resultado: resultado || null, estado, url: url || null })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Error del servidor');
+
+        btn.textContent = 'Guardado!'; btn.style.background = 'var(--verde)'; btn.style.color = '#fff';
+        setTimeout(() => {
+            btn.textContent = 'Guardar'; btn.style.background = ''; btn.style.color = ''; btn.disabled = false;
+            location.reload();
+        }, 1000);
+    } catch (e) {
+        btn.textContent = 'Error'; btn.style.background = 'var(--peligro)'; btn.style.color = '#fff';
+        setTimeout(() => { btn.textContent = 'Guardar'; btn.style.background = ''; btn.style.color = ''; btn.disabled = false; }, 2000);
+        alert('Error: ' + e.message);
+    }
+}

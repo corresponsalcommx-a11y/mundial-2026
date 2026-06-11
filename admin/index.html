@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Admin - Mundial 2026</title>
+    <meta name="description" content="Consulta partidos, resultados y cobertura especial del Mundial 2026.">
+    <meta property="og:title" content="Mundial 2026 - Calendario y Resultados">
+    <meta property="og:description" content="Consulta partidos, resultados y cobertura especial.">
+    <meta property="og:image" content="https://municipiospuebla.mx/assets/og-mundial-2026.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://municipiospuebla.mx/mundial-2026/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Municipios Puebla">
+    <meta property="og:locale" content="es_MX">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Mundial 2026 - Calendario y Resultados">
+    <meta name="twitter:description" content="Consulta partidos, resultados y cobertura especial.">
+    <meta name="twitter:image" content="https://municipiospuebla.mx/assets/og-mundial-2026.png">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="admin.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-illustration">
+            <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                <defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#ffffff;stop-opacity:1"/><stop offset="100%" style="stop-color:#e0e0e0;stop-opacity:1"/></linearGradient></defs>
+                <circle cx="200" cy="140" r="70" fill="url(#bg)" stroke="#c8102e" stroke-width="3"/>
+                <path d="M200 70 L215 95 L240 95 L225 115 L235 140 L210 130 L190 150 L180 125 L155 135 L165 110 L145 90 L170 85 Z" fill="#c8102e" opacity="0.9"/>
+                <path d="M170 85 L190 70 L215 70 L200 95 L170 85" fill="#9d0b22" opacity="0.7"/>
+                <path d="M225 115 L240 95 L260 110 L250 135 L235 140 L225 115" fill="#9d0b22" opacity="0.7"/>
+                <path d="M165 110 L145 90 L130 105 L140 130 L155 135 L165 110" fill="#9d0b22" opacity="0.7"/>
+                <path d="M180 125 L190 150 L210 130 L180 125" fill="#9d0b22" opacity="0.7"/>
+                <text x="200" y="260" text-anchor="middle" fill="#ffc107" font-family="Poppins,sans-serif" font-weight="900" font-size="18" letter-spacing="3">MUNDIAL 26</text>
+            </svg>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge"><span class="hero-badge-text">FIFA WORLD CUP 26</span></div>
+            <h1 class="hero-title"><span class="hero-title-icon">&#9733;</span> MUNDIAL 2026</h1>
+            <p class="hero-subtitle">Fixture completo, resultados y cobertura especial</p>
+            <div class="hero-actions">
+                <a href="#mexico" class="btn-hero" onclick="navigateTo('mexico')">Ver partidos de Mexico</a>
+                <div class="hero-share">
+                    <button class="share-btn" onclick="shareFacebook()" aria-label="Facebook"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></button>
+                    <button class="share-btn" onclick="shareWhatsApp()" aria-label="WhatsApp"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></button>
+                    <button class="share-btn" onclick="shareTwitter()" aria-label="X"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOTICIAS DESTACADAS -->
+    <section class="news-section" id="noticias-section">
+        <div class="section-header">
+            <div class="section-title-group"><span class="section-icon">&#128240;</span><h2>NOTICIAS DESTACADAS</h2></div>
+        </div>
+        <div class="news-scroll" id="noticias-scroll"></div>
+    </section>
+
+    <!-- NAVEGACION -->
+    <nav class="main-nav" id="main-nav">
+        <div class="nav-scroll">
+            <button class="nav-tab active" data-section="mexico" onclick="navigateTo('mexico')"><span class="nav-icon">&#127474;&#127485;</span><span class="nav-label">Mexico</span></button>
+            <button class="nav-tab" data-section="grupos" onclick="navigateTo('grupos')"><span class="nav-icon">&#127942;</span><span class="nav-label">Grupos</span></button>
+            <button class="nav-tab" data-section="octavos" onclick="navigateTo('octavos')"><span class="nav-icon">&#11014;</span><span class="nav-label">Octavos</span></button>
+            <button class="nav-tab" data-section="cuartos" onclick="navigateTo('cuartos')"><span class="nav-icon">&#11014;</span><span class="nav-label">Cuartos</span></button>
+            <button class="nav-tab" data-section="semifinales" onclick="navigateTo('semifinales')"><span class="nav-icon">&#11014;</span><span class="nav-label">Semis</span></button>
+            <button class="nav-tab" data-section="final" onclick="navigateTo('final')"><span class="nav-icon">&#127941;</span><span class="nav-label">Final</span></button>
+        </div>
+    </nav>
+
+    <!-- MEXICO -->
+    <section class="section" id="section-mexico"><div class="section-header"><div class="section-title-group"><span class="section-flag">&#127474;&#127485;</span><h2>MEXICO</h2></div><span class="section-badge">Grupo A</span></div><div class="mexico-matches" id="mexico-matches"></div></section>
+
+    <!-- GRUPOS -->
+    <section class="section" id="section-grupos"><div class="section-header"><div class="section-title-group"><span class="section-icon">&#127942;</span><h2>FASE DE GRUPOS</h2></div></div><div class="groups-container" id="groups-container"></div></section>
+
+    <!-- OCTAVOS -->
+    <section class="section" id="section-octavos"><div class="section-header"><div class="section-title-group"><span class="section-icon">&#11014;</span><h2>OCTAVOS DE FINAL</h2></div></div><div class="knockout-matches" id="octavos-matches"></div></section>
+
+    <!-- CUARTOS -->
+    <section class="section" id="section-cuartos"><div class="section-header"><div class="section-title-group"><span class="section-icon">&#11014;</span><h2>CUARTOS DE FINAL</h2></div></div><div class="knockout-matches" id="cuartos-matches"></div></section>
+
+    <!-- SEMIFINALES -->
+    <section class="section" id="section-semifinales"><div class="section-header"><div class="section-title-group"><span class="section-icon">&#11014;</span><h2>SEMIFINALES</h2></div></div><div class="knockout-matches" id="semifinales-matches"></div></section>
+
+    <!-- FINAL -->
+    <section class="section" id="section-final"><div class="section-header"><div class="section-title-group"><span class="section-icon">&#127941;</span><h2>FINAL</h2></div></div><div class="final-container" id="final-container"></div></section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-top"><div class="footer-brand"><span class="footer-star">&#9733;</span><span class="footer-name">Municipios Puebla</span></div><p class="footer-tagline">Cobertura especial Mundial 2026</p></div>
+        <div class="footer-divider"></div>
+        <div class="footer-bottom"><p>&copy; 2026 Municipios Puebla. Todos los derechos reservados.</p></div>
+    </footer>
+
+    <script src="../app.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
+
